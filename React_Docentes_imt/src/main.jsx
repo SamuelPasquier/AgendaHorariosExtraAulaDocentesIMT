@@ -11,6 +11,7 @@ import { FormularioReserva } from './pages/FormularioReserva.jsx';
 import { Marketing } from './pages/Marketing.jsx';
 import { HistorialSesiones } from './pages/HistorialSesiones.jsx';
 import { GestionUsuariosDocentes } from './pages/GestionUsuariosDocentes.jsx';
+import { DocentesHistorial } from './pages/DocentesHistorial.jsx';
 // Componente para mostrar un mensaje de error en la página de login
 const LoginWithError = ({ error }) => {
   return <Login errorMessage={error} />;
@@ -55,6 +56,7 @@ root.render(
         <Route path='/formulariosesionesimt' element={<FormularioReserva />} />
         <Route path="/marketing" element={<Marketing />} />
         <Route path="/historialsesionesimt" element={<HistorialSesiones />} />
+        <Route path="/historialdocentessesionesimt" element={<DocentesHistorial/>} />
         <Route path='/gestionusuariosdocentesimt' element={<PrivateRoute element={GestionUsuariosDocentes} />} />
       </Routes>
     </BrowserRouter>

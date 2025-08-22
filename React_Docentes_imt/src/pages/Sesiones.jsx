@@ -509,6 +509,9 @@ export const Sesiones = () => {
   const handleHistorial = () => {
     navigate('/historialsesionesimt');
   };
+  const handleHistorialDocentes = () => {
+    navigate('/historialdocentessesionesimt');
+  };
 
   const handleGestionUsuariosDocentes = () => {
     navigate('/gestionusuariosdocentesimt');
@@ -536,6 +539,11 @@ export const Sesiones = () => {
             <Dropdown.Toggle variant="link" style={{ color: 'rgba(0,0,0,1)', fontSize: '1.2rem', fontWeight: '700' }} />
             <Dropdown.Menu>
               <Dropdown.Item onClick={handleRegistro}>Registro Sesiones</Dropdown.Item>
+              {tipoDocente === 'Docente Tiempo Completo' && (
+                <>
+                  <Dropdown.Item onClick={handleHistorialDocentes}>Historial</Dropdown.Item>
+                </>
+              )}
               {tipoDocente === 'Director de Carrera' && (
                 <>
                   <Dropdown.Item onClick={handleGestionSesiones}>Gestionar Sesiones</Dropdown.Item>

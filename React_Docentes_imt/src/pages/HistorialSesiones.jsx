@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Nav, Navbar, Dropdown, Table, Button, Form } from 'react-bootstrap';
 import { HeaderPage } from '../components/HeaderPage.jsx';
 import { useNavigate } from 'react-router-dom';
-import { getHistorial } from '../api/tasks.api.js';
+import { getHistorial, getUsersDocentes } from '../api/tasks.api.js';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import { htmlToText } from 'html-to-text';
@@ -17,6 +17,10 @@ export const HistorialSesiones = () => {
     const [materiaFiltro, setMateriaFiltro] = useState('');
     const [departamentos, setDepartamentos] = useState([]); // Nuevo estado para departamentos
     const [materias, setMaterias] = useState([]); // Nuevo estado para materias
+    const [docentes, setDocentes] = useState([]); // Nuevo estado para la lista de docentes
+    const [docenteFiltro, setDocenteFiltro] = useState(''); // Nuevo estado para el filtro de docente
+    const [estudianteFiltro, setEstudianteFiltro] = useState(''); 
+    const [estudiantes, setEstudiantes] = useState([]);
 
     useEffect(() => {
         const usuarioLogueado = localStorage.getItem('usuario');
@@ -39,6 +43,13 @@ export const HistorialSesiones = () => {
 
                 const uniqueMaterias = [...new Set(response.data.map(item => item.materia))];
                 setMaterias(uniqueMaterias);
+
+                const uniqueEstudiantes = [...new Set(response.data.map(item => item.nombreestudiante))];
+                setEstudiantes(uniqueEstudiantes);
+
+                // Obtener lista de docentes
+                const docentesResponse = await getUsersDocentes();
+                setDocentes(docentesResponse.data); // Suponiendo que devuelve una lista de docentes
             } catch (error) {
                 console.error("Error fetching marketing data: ", error);
             }
@@ -124,7 +135,7 @@ export const HistorialSesiones = () => {
 
         // Convierte los datos de marketingData para el formato adecuado de autoTable
         const filteredData = marketingData.filter(item => (!departamentoFiltro || item.departamento === departamentoFiltro) &&
-            (!materiaFiltro || item.materia === materiaFiltro)).map(item => ({
+            (!materiaFiltro || item.materia === materiaFiltro) && (!estudianteFiltro || item.nombreestudiante === estudianteFiltro)).map(item => ({
                 id: item.id,
                 docente: item.docente,
                 tipodocente: item.tipodocente,
@@ -289,6 +300,32 @@ export const HistorialSesiones = () => {
                             ))}
                         </Form.Control>
                     </Form.Group>
+                    <Form.Group controlId="formDocente">
+                        <Form.Label>Docente</Form.Label>
+                        <Form.Control
+                            as="select"
+                            value={docenteFiltro}
+                            onChange={(e) => setDocenteFiltro(e.target.value)}
+                        >
+                            <option value="">Todos</option>
+                            {docentes.map((doc, index) => (
+                                <option key={index} value={doc.nombre}>{doc.nombre}</option>
+                            ))}
+                        </Form.Control>
+                    </Form.Group>
+                    <Form.Group controlId="formEstudiante">
+                        <Form.Label>Estudiante</Form.Label>
+                        <Form.Control
+                            as="select"
+                            value={estudianteFiltro}
+                            onChange={(e) => setEstudianteFiltro(e.target.value)}
+                        >
+                            <option value="">Todos</option>
+                            {estudiantes.map(estudiante => (
+                                <option key={estudiante} value={estudiante}>{estudiante}</option>
+                            ))}
+                        </Form.Control>
+                    </Form.Group>
                 </Form>
             </div>
             {/* Table */}
@@ -325,7 +362,9 @@ export const HistorialSesiones = () => {
                         <tbody>
                             {marketingData
                                 .filter(item => (!departamentoFiltro || item.departamento === departamentoFiltro) &&
-                                    (!materiaFiltro || item.materia === materiaFiltro))
+                                    (!materiaFiltro || item.materia === materiaFiltro) &&
+                                    (!docenteFiltro || item.docente === docenteFiltro) &&
+                                    (!estudianteFiltro || item.nombreestudiante === estudianteFiltro))
                                 .map((item, index) => (
                                     <tr key={index}>
                                         <td>{item.id}</td>

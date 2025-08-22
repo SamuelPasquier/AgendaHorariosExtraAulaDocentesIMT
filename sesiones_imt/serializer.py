@@ -4,7 +4,7 @@ class DocenteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Docente
         fields = '__all__'
-
+        
 class SesionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Sesiones

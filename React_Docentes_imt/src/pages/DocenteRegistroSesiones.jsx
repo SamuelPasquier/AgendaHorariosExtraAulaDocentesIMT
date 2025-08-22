@@ -356,6 +356,10 @@ export const DocentesRegistroSesiones = () => {
         navigate('/gestionusuariosdocentesimt');
     };
 
+    const handleHistorialDocentes = () => {
+        navigate('/historialdocentessesionesimt');
+    };
+
     return (
         <>
             {/* Header */}
@@ -378,6 +382,11 @@ export const DocentesRegistroSesiones = () => {
                         <Dropdown.Toggle variant="link" style={{ color: 'rgba(0,0,0,1)', fontSize: '1.2rem', fontWeight: '700' }} />
                         <Dropdown.Menu>
                             <Dropdown.Item onClick={handleReuniones}>Sesiones</Dropdown.Item>
+                            {tipoDocente === 'Docente Tiempo Completo' && (
+                                <>
+                                    <Dropdown.Item onClick={handleHistorialDocentes}>Historial</Dropdown.Item>
+                                </>
+                            )}
                             {tipoDocente === 'Director de Carrera' && (
                                 <>
                                     <Dropdown.Item onClick={handleGestionSesiones}>Gestionar Sesiones</Dropdown.Item>
@@ -431,12 +440,7 @@ export const DocentesRegistroSesiones = () => {
                                         borderRadius: '20px',
                                         boxShadow: '0 10px 10px rgba(0,0,0,0.35)'
                                     }} {...register("departamento", { required: true })}>
-                                    <option value="">Seleccione un Departamento</option>
-                                    {Object.keys(departamentosMaterias).map((departamento, index) => (
-                                        <option key={index} value={departamento}>
-                                            {departamento}
-                                        </option>
-                                    ))}
+                                    <option value="[IMT] INGENIERÍA MECATRÓNICA">[IMT] INGENIERÍA MECATRÓNICA</option>
                                     {/* Agrega más opciones según sea necesario */}
                                 </Form.Select>
                             </Form.Group>
@@ -456,11 +460,147 @@ export const DocentesRegistroSesiones = () => {
                                         boxShadow: '0 10px 10px rgba(0,0,0,0.35)'
                                     }} {...register("materia", { required: true })}>
                                     <option value="">Seleccione una Materia</option>
-                                    {materiasFiltradas.map((materia, index) => (
-                                        <option key={index} value={materia}>
-                                            {materia}
-                                        </option>
-                                    ))}
+                                    {nombreDocente === 'ANDRADE ROMERO JAVIER ALEXIS' && (
+                                        <>
+                                            <option value="CONTROL II (IMT-341)">CONTROL II (IMT-341)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'ARCE SALCEDO LUIS RAMIRO' && (
+                                        <>
+                                            <option value="TECNOLOGÍA MECÁNICA (IMT-213)">TECNOLOGÍA MECÁNICA (IMT-213)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'BOTELHO OBLITAS RODRIGO RUBEN' && (
+                                        <>
+                                            <option value="AUTOTRÓNICA (IMT-345)">AUTOTRÓNICA (IMT-345)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'CALDERON ITURRICHA DIEGO CESAR' && (
+                                        <>
+                                            <option value="CIRCUITOS ELECTRÓNICOS II (IMT-122)">CIRCUITOS ELECTRÓNICOS II (IMT-122)</option>
+                                            <option value="MANUFACTURA INTEGRADA (IMT-312)">MANUFACTURA INTEGRADA (IMT-312)</option>
+                                            <option value="NEUMÁTICA E HIDRÁULICA (IMT-241)">NEUMÁTICA E HIDRÁULICA (IMT-241)</option>
+                                            <option value="TECNOLOGÍA MECÁNICA (IMT-213)">TECNOLOGÍA MECÁNICA (IMT-213)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'CALDERON ROCABADO DANIEL RAMIRO HUMBERTO' && (
+                                        <>
+                                            <option value="CIRCUITOS DIGITALES (IMT-123)">CIRCUITOS DIGITALES (IMT-123)</option>
+                                            <option value="CIRCUITOS ELECTRÓNICOS III (IMT-221)">CIRCUITOS ELECTRÓNICOS III (IMT-221)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'CALLISAYA QUISPE EDGAR' && (
+                                        <>
+                                            <option value="CIRCUITOS ELECTRÓNICOS I (IMT-121)">CIRCUITOS ELECTRÓNICOS I (IMT-121)</option>
+                                            <option value="CIRCUITOS ELECTRÓNICOS III (IMT-221)">CIRCUITOS ELECTRÓNICOS III (IMT-221)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'CLAVIJO QUISPE MIGUEL ANGEL' && (
+                                        <>
+                                            <option value="CIRCUITOS ELECTRÓNICOS I (IMT-121)">CIRCUITOS ELECTRÓNICOS I (IMT-121)</option>
+                                            <option value="TALLER DE GRADO II (MATERIA TERMINAL) (IMT-354)">TALLER DE GRADO II (MATERIA TERMINAL) (IMT-354)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'CONDORI QUISPE HUGO ORLANDO' && (
+                                        <>
+                                            <option value="SEÑALES Y SISTEMAS (IMT-244)">SEÑALES Y SISTEMAS (IMT-244)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'FERRUFINO GUTIERREZ FREDDY FERNANDO' && (
+                                        <>
+                                            <option value="INSTRUMENTACIÓN INDUSTRIAL (IMT-247)">INSTRUMENTACIÓN INDUSTRIAL (IMT-247)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'MANNING SORIA GALVARRO GUILLERMO ENRIQUE' && (
+                                        <>
+                                            <option value="INTRODUCCIÓN A LA INGENIERÍA MECATRÓNICA (IMT-141)">INTRODUCCIÓN A LA INGENIERÍA MECATRÓNICA (IMT-141)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'MONTES ALVAREZ ALEXANDRO' && (
+                                        <>
+                                            <option value="AUTOMATIZACIÓN INDUSTRIAL (IMT-343)">AUTOMATIZACIÓN INDUSTRIAL (IMT-343)</option>
+                                            <option value="MÁQUINAS ELÉCTRICAS (IMT-242)">MÁQUINAS ELÉCTRICAS (IMT-242)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'MURILLO SANCHEZ XAVIER ALEXIS' && (
+                                        <>
+                                            <option value="PROGRAMACIÓN SUPERIOR (IMT-231)">PROGRAMACIÓN SUPERIOR (IMT-231)</option>
+                                            <option value="SISTEMAS EMBEBIDOS II (IMT-322)">SISTEMAS EMBEBIDOS II (IMT-322)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'NALLAR CAMACHO KHALIL' && (
+                                        <>
+                                            <option value="PROTOTIPADO RÁPIDO (IMT-311)">PROTOTIPADO RÁPIDO (IMT-311)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'ORELLANA LOPEZ WILDER' && (
+                                        <>
+                                            <option value="CIRCUITOS DIGITALES (IMT-123)">CIRCUITOS DIGITALES (IMT-123)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'PEÑALOZA BURGOA OSMAR GABRIEL' && (
+                                        <>
+                                            <option value="DISEÑO DE MÁQUINAS (IMT-212)">DISEÑO DE MÁQUINAS (IMT-212)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'ROJAS SILVA GABRIEL ANTONIO' && (
+                                        <>
+                                            <option value="CONTROL I (IMT-245)">CONTROL I (IMT-245)</option>
+                                            <option value="FUNDAMENTOS DE CONTROL (IMT-243)">FUNDAMENTOS DE CONTROL (IMT-243)</option>
+                                            <option value="PROGRAMACIÓN SUPERIOR (IMT-231)">PROGRAMACIÓN SUPERIOR (IMT-231)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'SAAVEDRA ALCOBA MARCELO' && (
+                                        <>
+                                            <option value="ROBÓTICA (IMT-342)">ROBÓTICA (IMT-342)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'SAHONERO ALVAREZ GUILLERMO' && (
+                                        <>
+                                            <option value="TALLER DE GRADO I (IMT-353)">TALLER DE GRADO I (IMT-353)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'SALCEDO ALIAGA EDWIN RENE' && (
+                                        <>
+                                            <option value="VISIÓN ARTIFICIAL (IMT-344)">VISIÓN ARTIFICIAL (IMT-344)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'TUSCO ZEGARRA CHRISTIAN RICARDO' && (
+                                        <>
+                                            <option value="ELECTRÓNICA DE POTENCIA (IMT-246)">ELECTRÓNICA DE POTENCIA (IMT-246)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'VALVERDE VELASQUEZ JUAN MANUEL' && (
+                                        <>
+                                            <option value="MECANISMOS (IMT-211)">MECANISMOS (IMT-211)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'ZARATE MENDIETA JORGE ARMANDO' && (
+                                        <>
+                                            <option value="SISTEMAS EMBEBIDOS I (IMT-222)">SISTEMAS EMBEBIDOS I (IMT-222)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'LARREA CONDE ALEJANDRO ABIMAEL' && (
+                                        <>
+                                            <option value="CIRCUITOS ELECTRÓNICOS II (IMT-122)">CIRCUITOS ELECTRÓNICOS II (IMT-122)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'RIVAS BARRIENTOS FABIAM ROLANDO' && (
+                                        <>
+                                            <option value="DISEÑO DE MÁQUINAS (IMT-212)">DISEÑO DE MÁQUINAS (IMT-212)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'MENACHO GUERRA CARLOS HELSNER' && (
+                                        <>
+                                            <option value="ROBÓTICA (IMT-342)">ROBÓTICA (IMT-342)</option>
+                                        </>
+                                    )}
+                                    {nombreDocente === 'DIAZ PALACIOS FABIO RICHARD' && (
+                                        <>
+                                            <option value="DISEÑO SUPERIOR DE INGENIERÍA (IMT-313)">DISEÑO SUPERIOR DE INGENIERÍA (IMT-313)</option>
+                                            <option value="PRÁCTICAS PREPROFESIONALES (IMT-352)">PRÁCTICAS PREPROFESIONALES (IMT-352)</option>
+                                        </>
+                                    )}
                                     {/* Agrega más opciones según sea necesario */}
                                 </Form.Select>
                             </Form.Group>

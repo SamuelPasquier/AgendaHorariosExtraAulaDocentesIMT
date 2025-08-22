@@ -14,7 +14,7 @@ class Docente(models.Model):
     actividad = models.CharField(max_length=200, default='activo')
     def __str__(self):
         return self.nombre+"-"+self.tipodocente
-    
+
 class Sesiones(models.Model):
     nombre = models.CharField(max_length=200, default='none')
     departamento = models.CharField(max_length=200)
